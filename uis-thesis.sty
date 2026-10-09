@@ -31,9 +31,11 @@
 \RequirePackage{calc}
 \RequirePackage{amssymb}
 
-% Windows compatibility: avoid reading a backslash-separated HOME path
-% as TeX commands. Use the local-font branch (Tahoma) on this PC.
-\def\homepath{local}
+% Set \homepath to allow checking if running on Overleaf
+\begingroup\endlinechar=-1\relax
+       \everyeof{\noexpand}%
+       \edef\x{\endgroup\def\noexpand\homepath{%
+         \@@input|"kpsewhich --var-value=HOME" }}\x
 \def\overleafhome{/tmp}
 
 \ifx\homepath\overleafhome
@@ -207,7 +209,7 @@ January\or February\or March\or April\or May \or June\or July\or August\or Septe
 \def\uis@logobox{%
 \begin{minipage}[t]{0.15\textwidth}
 \vspace{0pt} % necessary for top alignment
-\includegraphics[width=\textwidth]{\uis@logofile}
+\IfFileExists{\uis@logofile.pdf}{\includegraphics[width=\textwidth]{\uis@logofile}}{\fbox{UiS}}
 \end{minipage}
 }
 
