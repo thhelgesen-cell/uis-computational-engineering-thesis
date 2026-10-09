@@ -1,0 +1,9 @@
+[project]
+name = "uis-computational-engineering-thesis"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "jupyterlab>=4"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

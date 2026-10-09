@@ -1,0 +1,33 @@
+%!TEX TS-program = xelatex
+% Adapted from uis-no/uis-thesis (LPPL). See UPSTREAM.md.
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[english]{babel}
+\usepackage{uis-thesis}
+\usepackage{amsmath,booktabs,hyperref}
+\newgeometry{margin=32mm}
+\setstretch{1.2}
+\setmainfont{Georgia}
+\title{Master's Thesis -- Working Title}
+\authors{Student Name}
+\department{ide} % Placeholder: confirm department
+\reporttype{master}
+\specialization{ds} % Placeholder: Data Science; NOT correct program title
+\begin{document}
+\uiscover{4}
+\frontmatter
+\input{frontmatter/disclosure}
+\input{frontmatter/abstract}
+\input{frontmatter/ack}
+\tableofcontents
+\mainmatter
+\input{chapters/intro}
+\input{chapters/related}
+\input{chapters/approach}
+\input{chapters/eval}
+\input{chapters/discussion}
+\input{chapters/conclusions}
+\appendix
+\input{appendices/instructions}
+% Bibliography still needs setup before submission
+\uisbackcover
+\end{document}
