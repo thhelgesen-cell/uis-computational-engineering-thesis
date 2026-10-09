@@ -31,11 +31,9 @@
 \RequirePackage{calc}
 \RequirePackage{amssymb}
 
-% Set \homepath to allow checking if running on Overleaf
-\begingroup\endlinechar=-1\relax
-       \everyeof{\noexpand}%
-       \edef\x{\endgroup\def\noexpand\homepath{%
-         \@@input|"kpsewhich --var-value=HOME" }}\x
+% Windows compatibility: avoid reading a backslash-separated HOME path
+% as TeX commands. Use the local-font branch (Tahoma) on this PC.
+\def\homepath{local}
 \def\overleafhome{/tmp}
 
 \ifx\homepath\overleafhome
