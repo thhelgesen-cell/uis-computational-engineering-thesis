@@ -5,6 +5,13 @@
 \usepackage{uis-thesis}
 \usepackage{amsmath,booktabs}
 \usepackage[hidelinks]{hyperref}
+% Bibliography management with Zotero and Better BibLaTeX
+\usepackage[
+    backend=biber,
+    style=authoryear,
+    sorting=nyt
+]{biblatex}
+\addbibresource{references/references.bib}
 \newgeometry{margin=32mm}
 \setstretch{1.2}
 \setmainfont{Georgia}
@@ -29,6 +36,6 @@
 \input{chapters/conclusions}
 \appendix
 \input{appendices/instructions}
-% Bibliography still needs setup before submission
+\printbibliography[heading=bibintoc,title={References}]
 \uisbackcover
 \end{document}
